@@ -2,7 +2,6 @@
 
 [![CI](https://github.com/MJKWoolnough/parser/actions/workflows/go-checks.yml/badge.svg)](https://github.com/MJKWoolnough/parser/actions)
 [![Go Reference](https://pkg.go.dev/badge/vimagination.zapto.org/parser.svg)](https://pkg.go.dev/vimagination.zapto.org/parser)
-[![Go Report Card](https://goreportcard.com/badge/vimagination.zapto.org/parser)](https://goreportcard.com/report/vimagination.zapto.org/parser)
 
 --
     import "vimagination.zapto.org/parser"

@@ -60,3 +60,17 @@ func ExampleNewReaderTokeniser() {
 	// got word: Hello
 	// got word: World
 }
+
+func ExampleTokeniser_Accept() {
+	p := parser.NewStringTokeniser("Hello, World!")
+	p.Accept("HIJ")
+	p.Accept("abcde")
+	p.Accept("lL")
+	p.Accept("lL")
+	p.Accept("o")
+
+	fmt.Println(p.Get())
+
+	// Output:
+	// Hello
+}

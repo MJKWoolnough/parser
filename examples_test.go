@@ -84,3 +84,14 @@ func ExampleTokeniser_AcceptRun() {
 	// Output:
 	// 8754339
 }
+
+func ExampleTokeniser_AcceptRune() {
+	p := parser.NewStringTokeniser("世界")
+	p.AcceptRune('界')
+	p.AcceptRune('世')
+
+	fmt.Println(p.Get())
+
+	// Output:
+	// 世
+}

@@ -173,3 +173,38 @@ func ExampleTokeniser_Get() {
 	// Output:
 	// Hello
 }
+
+func ExampleTokeniser_Next() {
+	p := parser.NewStringTokeniser("Hello World!")
+	fmt.Println(p.Next())
+	fmt.Println(p.Next())
+	fmt.Println(p.Next())
+	fmt.Println(p.Next())
+	fmt.Println(p.Next())
+
+	fmt.Println(p.Get())
+
+	fmt.Println(p.Next())
+	fmt.Println(p.Next())
+	fmt.Println(p.Next())
+	fmt.Println(p.Next())
+	fmt.Println(p.Next())
+	fmt.Println(p.Next())
+
+	fmt.Println(p.Get())
+
+	// Output:
+	// 72
+	// 101
+	// 108
+	// 108
+	// 111
+	// Hello
+	// 32
+	// 87
+	// 111
+	// 114
+	// 108
+	// 100
+	//  World
+}

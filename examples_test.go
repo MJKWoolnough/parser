@@ -161,5 +161,15 @@ func ExampleTokeniser_ExceptRun() {
 	fmt.Println(p.Get())
 
 	// Output:
-	// Hello Wo
+	// Hello, Wo
+}
+
+func ExampleTokeniser_Get() {
+	p := parser.NewStringTokeniser("Hello World!")
+	p.ExceptRun(" ")
+
+	fmt.Println(p.Get())
+
+	// Output:
+	// Hello
 }

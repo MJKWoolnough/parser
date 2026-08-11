@@ -107,3 +107,35 @@ func ExampleTokeniser_AcceptString() {
 	// 5
 	// ABCDE
 }
+
+func ExampleTokeniser_AcceptWord() {
+	p := parser.NewStringTokeniser("Hello World!")
+
+	fmt.Println(p.AcceptWord([]string{
+		"Help",
+		"Hello",
+		"Goodbye",
+	}, false))
+
+	p.Except("")
+
+	fmt.Println(p.AcceptWord([]string{
+		"WORLD",
+		"ME",
+		"EVERYBODY",
+	}, false))
+
+	fmt.Println(p.AcceptWord([]string{
+		"WORLD",
+		"ME",
+		"EVERYBODY",
+	}, true))
+
+	fmt.Println(p.Get())
+
+	// Output:
+	// Hello
+	//
+	// World
+	// Hello World
+}

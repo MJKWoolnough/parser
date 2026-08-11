@@ -74,3 +74,13 @@ func ExampleTokeniser_Accept() {
 	// Output:
 	// Hello
 }
+
+func ExampleTokeniser_AcceptRun() {
+	p := parser.NewStringTokeniser("8754339ABC")
+	p.AcceptRun("01234567890")
+
+	fmt.Println(p.Get())
+
+	// Output:
+	// 8754339
+}

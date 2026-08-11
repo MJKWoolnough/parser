@@ -95,3 +95,15 @@ func ExampleTokeniser_AcceptRune() {
 	// Output:
 	// 世
 }
+
+func ExampleTokeniser_AcceptString() {
+	p := parser.NewStringTokeniser("ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+
+	fmt.Println(p.AcceptString("ABCDEZ", false))
+
+	fmt.Println(p.Get())
+
+	// Output:
+	// 5
+	// ABCDE
+}

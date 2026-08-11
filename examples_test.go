@@ -139,3 +139,17 @@ func ExampleTokeniser_AcceptWord() {
 	// World
 	// Hello World
 }
+
+func ExampleTokeniser_Except() {
+	p := parser.NewStringTokeniser("Hello World!")
+	p.Except("l")
+	p.Except("l")
+	p.Except("l")
+	p.Except("l")
+	p.Except("l")
+
+	fmt.Println(p.Get())
+
+	// Output:
+	// He
+}

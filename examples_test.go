@@ -278,3 +278,25 @@ func ExampleTokeniser_State() {
 	// 33
 	// Hello
 }
+
+func ExampleTokeniser_SubTokeniser() {
+	p := parser.NewStringTokeniser("Hello World!")
+
+	p.Next()
+
+	sub := p.SubTokeniser()
+
+	sub.Next()
+
+	fmt.Println(sub.Get())
+
+	sub.ExceptRun(" ")
+
+	fmt.Println(sub.Get())
+	fmt.Println(p.Get())
+
+	// Output:
+	// e
+	// llo
+	// Hello
+}

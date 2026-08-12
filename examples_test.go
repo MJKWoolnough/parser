@@ -260,3 +260,21 @@ func ExampleTokeniser_Reset() {
 	// 72
 	// H
 }
+
+func ExampleTokeniser_State() {
+	p := parser.NewStringTokeniser("Hello World!")
+	p.ExceptRun(" ")
+
+	state := p.State()
+	p.ExceptRun("!")
+
+	fmt.Println(p.Next())
+
+	state.Reset()
+
+	fmt.Println(p.Get())
+
+	// Output:
+	// 33
+	// Hello
+}

@@ -237,3 +237,26 @@ func ExampleTokeniser_Peek() {
 	// 101
 	// H
 }
+
+func ExampleTokeniser_Reset() {
+	p := parser.NewStringTokeniser("Hello World!")
+	fmt.Println(p.Next())
+	fmt.Println(p.Next())
+	fmt.Println(p.Next())
+	fmt.Println(p.Next())
+	fmt.Println(p.Next())
+
+	p.Reset()
+
+	fmt.Println(p.Next())
+	fmt.Println(p.Get())
+
+	// Output:
+	// 72
+	// 101
+	// 108
+	// 108
+	// 111
+	// 72
+	// H
+}

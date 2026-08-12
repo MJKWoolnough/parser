@@ -490,3 +490,48 @@ func ExampleParser_Except() {
 	// Output:
 	// [{1 Hello} {2 ,}]
 }
+
+func ExampleParser_ExceptRun() {
+	const (
+		TokenWhitespace = iota
+		TokenWord
+		TokenPunctuation
+	)
+
+	const (
+		whitespace  = " "
+		punctuation = `,.:;!?[]{}()'"`
+		nonWord     = whitespace + punctuation
+	)
+
+	var fn parser.TokenFunc
+
+	fn = func(t *parser.Tokeniser) (parser.Token, parser.TokenFunc) {
+		t.AcceptRun(" ")
+		if t.Len() > 0 {
+			return t.Return(TokenWhitespace, fn)
+		}
+
+		t.AcceptRun(",.:;!?[]{}()'\"")
+		if t.Len() > 0 {
+			return t.Return(TokenPunctuation, fn)
+		}
+
+		t.ExceptRun(nonWord)
+		if t.Len() > 0 {
+			return t.Return(TokenWord, fn)
+		}
+
+		return t.Done()
+	}
+
+	p := parser.New(parser.NewStringTokeniser("Hello, World!"))
+	p.TokeniserState(fn)
+
+	p.ExceptRun(TokenWhitespace)
+
+	fmt.Println(p.Get())
+
+	// Output:
+	// [{1 Hello} {2 ,}]
+}

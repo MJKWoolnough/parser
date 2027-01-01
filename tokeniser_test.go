@@ -372,3 +372,25 @@ func TestTokeniserSub(t *testing.T) {
 		}
 	}
 }
+
+func TestTokeniserFoldCycles(t *testing.T) {
+	// Each group is a complete simple case-folding cycle, not just an
+	// uppercase/lowercase pair. Test the order of the operands both ways.
+	for _, group := range []string{"KkK", "Ssſ", "Θθϑϴ"} {
+		for _, input := range group {
+			for _, pattern := range group {
+				for name, p := range tokenisers(string(input) + "!") {
+					if got := p.AcceptWord([]string{string(pattern)}, true); got != string(input) {
+						t.Errorf("%s: AcceptWord(%q, %q) = %q, want original %q", name, input, pattern, got, input)
+					}
+
+					p.Reset()
+
+					if got := p.AcceptString(string(pattern), true); got == 0 || p.Peek() != '!' {
+						t.Errorf("%s: AcceptString(%q, %q) did not consume the matching rune", name, input, pattern)
+					}
+				}
+			}
+		}
+	}
+}

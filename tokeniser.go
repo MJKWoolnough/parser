@@ -197,14 +197,20 @@ func (t *Tokeniser) AcceptString(str string, caseInsensitive bool) int {
 }
 
 func runeComparison(a, b rune, caseInsensitive bool) bool {
-	if caseInsensitive {
-		al := unicode.SimpleFold(a)
-		bl := unicode.SimpleFold(b)
-
-		return a == b || a == bl || bl == a || al == bl
+	if a == b {
+		return true
 	}
 
-	return a == b
+	if caseInsensitive {
+		// A simple-fold cycle may contain more than two runes.
+		for r := unicode.SimpleFold(a); r != a; r = unicode.SimpleFold(r) {
+			if r == b {
+				return true
+			}
+		}
+	}
+
+	return false
 }
 
 // AcceptWord attempts to parse one of the words (string of characters)
